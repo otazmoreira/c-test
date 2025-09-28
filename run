@@ -1,0 +1,22 @@
+#!/bin/bash
+
+BUILD_DIR="./build/bin"
+
+if [ ! -d "./build" ]; then
+    mkdir build
+fi
+
+if [ ! -d "./build/bin" ]; then
+    mkdir build/bin
+fi
+
+FILE_PATH="$1"
+FILE_NAME=$(basename "$FILE_PATH")
+
+EXEC_NAME="${FILE_NAME%.*}"
+
+FILE_OUTPUT="./build/bin/$EXEC_NAME"
+
+clang "$FILE_PATH" -o "$FILE_OUTPUT"
+
+"$FILE_OUTPUT"
